@@ -1,0 +1,5 @@
+example/
+dev_auth/
+output/
+__pycache__/
+*.pyc

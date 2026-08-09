@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c 'import sys,json,re\nc=(json.load(sys.stdin).get(\"tool_input\") or {}).get(\"command\") or \"\"\nb=bool(re.search(r\"git[^|;&]*\\b(add|commit|stage)\\b\",c) and re.search(r\"dev_auth|auth\\.txt|2cb84d3b4047\\.json|service[_-]?account\",c,re.I))\nb and print(\"Blocked: git staging/commit command references credential files (dev_auth/).\",file=sys.stderr)\nsys.exit(2 if b else 0)'",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c 'import sys,json,subprocess\nd=json.load(sys.stdin)\nf=(d.get(\"tool_response\") or {}).get(\"filePath\") or (d.get(\"tool_input\") or {}).get(\"file_path\") or \"\"\nif f.endswith(\".py\"):\n    subprocess.run([\"ruff\",\"check\",\"--fix\",\"--quiet\",\"--force-exclude\",f]); subprocess.run([\"ruff\",\"format\",\"--quiet\",\"--force-exclude\",f])' 2>/dev/null || true",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
