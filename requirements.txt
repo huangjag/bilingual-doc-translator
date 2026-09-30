@@ -1,0 +1,44 @@
+# 由 make_requirements.py 生成：one_click_translate.py 的运行时依赖（全量锁定）。
+# 生成日期 2026-10-01，来源 E:\GitHub\bilingual-doc-translator\.venv\Lib\site-packages
+# Python 3.12（需 >= 3.10）
+# 安装：pip install -r requirements.txt
+
+annotated-types==0.8.0
+anyio==4.15.1
+beautifulsoup4==4.15.0
+certifi==2026.7.22
+cffi==2.1.1
+charset-normalizer==3.5.1
+cryptography==50.0.1
+google-api-core==2.37.0
+google-auth==2.58.0
+google-cloud-core==2.7.0
+google-cloud-translate==3.27.0
+googleapis-common-protos==1.75.3
+grpc-google-iam-v1==0.14.5
+grpcio==1.84.0
+h11==0.16.0
+httpcore2==2.13.0
+httpx2==2.13.0
+idna==3.19
+jiter==0.17.0
+Markdown==3.10.3
+openai==3.14.1
+opentelemetry-api==1.44.0
+proto-plus==1.28.4
+protobuf==7.36.1
+pyasn1==0.6.4
+pyasn1_modules==0.4.2
+pycparser==3.0
+pydantic==2.13.5
+pydantic_core==2.46.5
+requests==2.34.2
+sniffio==1.3.1
+soupsieve==2.9.2
+truststore==0.10.4
+typing_extensions==4.16.0
+typing-inspection==0.4.4
+urllib3==2.8.0
+
+# 可选：
+# playwright  # 仅 -pdf 导出需要；安装后还要执行 playwright install chromium

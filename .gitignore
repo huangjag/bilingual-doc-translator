@@ -1,4 +1,3 @@
-example/
 dev_auth/
 output/
 __pycache__/
@@ -8,5 +7,4 @@ build/
 dist/
 *.egg-info/
 .ruff_cache/
-dev_doc/*.json
-dev_doc/auth.txt
+.pytest_cache/
