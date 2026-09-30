@@ -3,3 +3,10 @@ dev_auth/
 output/
 __pycache__/
 *.pyc
+.venv/
+build/
+dist/
+*.egg-info/
+.ruff_cache/
+dev_doc/*.json
+dev_doc/auth.txt
